@@ -34,6 +34,7 @@ public class CheckoutTest extends BaseTest {
         loginPage.inputPassword(data.validPassword);
         loginPage.clickLogin();
 
+        //assert the cart is empty
         String actualText = homePage.shoppingCartButton.getText();
         String emptyCartText = "";
         Assert.assertEquals(actualText, emptyCartText);
@@ -51,13 +52,18 @@ public class CheckoutTest extends BaseTest {
         checkoutPage.inputZipCode("36000");
         checkoutPage.clickContinue();
 
+        //assert we have progressed to the checkout page
         String expectedURL = driver.getCurrentUrl();
         String actualURL ="https://www.saucedemo.com/checkout-step-two.html";
         Assert.assertEquals(expectedURL,actualURL);
+
+        //assert that the added item is in the cart
         Assert.assertEquals(checkoutPage.cartItem.getText(),cartItem);
 
         checkoutPage.clickFinish();
 
+        //assert the complete message is present
+        //assert the checkout is complete and the back home button is visible
         Assert.assertTrue(checkoutPage.checkoutCompleteTitle.isDisplayed());
         Assert.assertTrue(checkoutPage.backHomeButton.isDisplayed());
 

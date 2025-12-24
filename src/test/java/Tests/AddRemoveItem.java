@@ -31,16 +31,20 @@ public class AddRemoveItem extends BaseTest {
         loginPage.inputUsername(data.validUsername);
         loginPage.inputPassword(data.validPassword);
         loginPage.clickLogin();
-
+        //assert cart is empty
         String actualText = homePage.shoppingCartButton.getText();
         String expectedText = "";
         Assert.assertEquals(actualText,expectedText);
 
         homePage.pickItemToAddToCart(data.bikeLight);
 
+        //assert there is 1 item in the cart from the homepage
         String oneItemInTheCart = homePage.shoppingCartButton.getText();
         String expectedNumberOne  = "1";
+
         homePage.clickOnShoppingCartButton();
+
+        //assert one item is displayed on cart page
         Assert.assertEquals(oneItemInTheCart,expectedNumberOne);
         Assert.assertTrue(homePage.cartItem.isDisplayed());
         driver.navigate().back();
@@ -53,20 +57,26 @@ public class AddRemoveItem extends BaseTest {
         loginPage.inputPassword(data.validPassword);
         loginPage.clickLogin();
 
+        //assert cart is empty
         String actualText = homePage.shoppingCartButton.getText();
         String emptyCartText = "";
         Assert.assertEquals(actualText,emptyCartText);
 
         homePage.pickItemToAddToCart(data.bikeLight);
 
+        //assert there is 1 item in the cart from the homepage
         String oneItemInTheCart = homePage.shoppingCartButton.getText();
         String expectedNumberOne  = "1";
+
         homePage.clickOnShoppingCartButton();
+
+        //assert one item is displayed on cart page
         Assert.assertEquals(oneItemInTheCart,expectedNumberOne);
         Assert.assertTrue(homePage.cartItem.isDisplayed());
 
         homePage.removeItemFromCart(data.bikeLight);
 
+        //assert there is no item
         Assert.assertEquals(actualText,emptyCartText);
     }
     @Test
@@ -85,7 +95,10 @@ public class AddRemoveItem extends BaseTest {
         String expectedNumberOne  = "1";
         homePage.clickOnShoppingCartButton();
         Assert.assertEquals(oneItemInTheCart,expectedNumberOne);
+
         cartPage.clickOnContinueShoppingButton();
+
+        //assert the url is back on homepage/inventory
         Assert.assertEquals(data.URLInventory,driver.getCurrentUrl());
     }
 
