@@ -1,6 +1,7 @@
 package Tests;
 
 import Base.BaseTest;
+import Helpers.Data;
 import Pages.HomePage;
 import Pages.LoginPage;
 import org.openqa.selenium.By;
@@ -11,9 +12,12 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import Helpers.Data.*;
 
 import java.time.Duration;
 import java.util.Objects;
+
+import Helpers.Data;
 
 public class LoginTest extends BaseTest {
 
@@ -26,23 +30,17 @@ public class LoginTest extends BaseTest {
 
         loginPage = new LoginPage();
         homePage = new HomePage();
-
+        data = new Data(excelReader);
     }
 
     @Test
     public void validLoginTest(){
 
-        String validUsername = excelReader.getStringData("UserData",1,1);
-        String validPassword = excelReader.getStringData("UserData", 1,2);
-
-        loginPage.inputUsername(validUsername);
-        loginPage.inputPassword(validPassword);
+        loginPage.inputUsername(data.validUsername);
+        loginPage.inputPassword(data.validPassword);
         loginPage.clickLogin();
 
-        String expectedURL = excelReader.getStringData("UserData", 1,3);
-        String actualURL = driver.getCurrentUrl();
-
-        Assert.assertEquals(expectedURL,actualURL);
+        Assert.assertEquals(data.URLInventory,driver.getCurrentUrl());
         Assert.assertTrue(driver.findElement(By.className("title")).isDisplayed());
         Assert.assertTrue(driver.findElement(By.className("shopping_cart_link")).isDisplayed());
     }
@@ -50,36 +48,24 @@ public class LoginTest extends BaseTest {
     @Test
     public void userLockedOutLoginTest(){
 
-        String invalidUsername = excelReader.getStringData("UserData",2,1);
-        String validPassword = excelReader.getStringData("UserData", 2,2);
-
-        loginPage.inputUsername(invalidUsername);
-        loginPage.inputPassword(validPassword);
+        loginPage.inputUsername(data.invalidUsername);
+        loginPage.inputPassword(data.validPassword);
         loginPage.clickLogin();
 
-        String expectedURL = excelReader.getStringData("UserData", 2,3);
-        String actualURL = driver.getCurrentUrl();
-        Assert.assertEquals(expectedURL,actualURL);
+        Assert.assertEquals(data.URLLogin,driver.getCurrentUrl());
 
         String actualErrorMessage = loginPage.errorMessage.getText();
         String expectedErrorMessage = "Epic sadface: Sorry, this user has been locked out.";
         Assert.assertEquals(expectedErrorMessage,actualErrorMessage);
-
     }
     @Test
     public void invalidLoginTest(){
 
-        String validUsername = excelReader.getStringData("UserData",3,1);
-        String invalidPassword = excelReader.getStringData("UserData", 3,2);
-
-        loginPage.inputUsername(validUsername);
-        loginPage.inputPassword(invalidPassword);
+        loginPage.inputUsername(data.validUsername);
+        loginPage.inputPassword(data.invalidPassword);
         loginPage.clickLogin();
 
-
-        String expectedURL = excelReader.getStringData("UserData", 3,3);
-        String actualURL = driver.getCurrentUrl();
-        Assert.assertEquals(expectedURL,actualURL);
+        Assert.assertEquals(data.URLLogin,driver.getCurrentUrl());
 
         String expectedErrorMessage = "Epic sadface: Username and password do not match any user in this service";
         String actualErrorMessage = loginPage.errorMessage.getText();
@@ -88,17 +74,11 @@ public class LoginTest extends BaseTest {
 
     @Test public void logoutTest(){
 
-        String validUsername = excelReader.getStringData("UserData",1,1);
-        String validPassword = excelReader.getStringData("UserData", 1,2);
-
-        loginPage.inputUsername(validUsername);
-        loginPage.inputPassword(validPassword);
+        loginPage.inputUsername(data.validUsername);
+        loginPage.inputPassword(data.validPassword);
         loginPage.clickLogin();
 
-        String expectedURL = excelReader.getStringData("UserData", 1,3);
-        String actualURL = driver.getCurrentUrl();
-
-        Assert.assertEquals(expectedURL,actualURL);
+        Assert.assertEquals(data.URLInventory,driver.getCurrentUrl());
         Assert.assertTrue(driver.findElement(By.className("title")).isDisplayed());
         Assert.assertTrue(driver.findElement(By.className("shopping_cart_link")).isDisplayed());
 
@@ -110,7 +90,7 @@ public class LoginTest extends BaseTest {
         homePage.clickOnLogoutButton();
 
         Assert.assertTrue(driver.findElement(By.className("login_logo")).isDisplayed());
-        Assert.assertEquals(driver.getCurrentUrl(),"https://www.saucedemo.com/");
+        Assert.assertEquals(driver.getCurrentUrl(),data.URLLogin);
         Assert.assertTrue(driver.findElement(By.id("login-button")).isDisplayed());
     }
 

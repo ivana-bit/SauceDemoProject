@@ -30,25 +30,16 @@ public class CheckoutTest extends BaseTest {
     @Test
     public void checkout() {
 
-        String validUsername = excelReader.getStringData("UserData", 1, 1);
-        String validPassword = excelReader.getStringData("UserData", 1, 2);
-
-        loginPage.inputUsername(validUsername);
-        loginPage.inputPassword(validPassword);
+        loginPage.inputUsername(data.validUsername);
+        loginPage.inputPassword(data.validPassword);
         loginPage.clickLogin();
 
         String actualText = homePage.shoppingCartButton.getText();
         String emptyCartText = "";
         Assert.assertEquals(actualText, emptyCartText);
 
-        String backpack = excelReader.getStringData("Inventory", 1, 0);
-        String bikeLight = excelReader.getStringData("Inventory", 2, 0);
-        String boltTShirt = excelReader.getStringData("Inventory", 3, 0);
-        String fleeceJacket = excelReader.getStringData("Inventory", 4, 0);
-        String onesie = excelReader.getStringData("Inventory", 5, 0);
-        String testTShirt = excelReader.getStringData("Inventory", 5, 0);
 
-        homePage.pickItemToAddToCart(onesie);
+        homePage.pickItemToAddToCart(data.onesie);
         homePage.clickOnShoppingCartButton();
 
         String cartItem = checkoutPage.cartItem.getText();
@@ -71,11 +62,6 @@ public class CheckoutTest extends BaseTest {
         Assert.assertTrue(checkoutPage.backHomeButton.isDisplayed());
 
         checkoutPage.clickOnBackHome();
-
-
-
-
-
     }
 
 }

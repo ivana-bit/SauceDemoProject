@@ -22,4 +22,8 @@ public class CartPage extends BaseTest {
         checkoutButton.click();
     }
 
+    public void clickOnContinueShoppingButton(){
+        continueShoppingButton.click();
+    }
+
 }

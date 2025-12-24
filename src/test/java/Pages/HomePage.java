@@ -51,7 +51,7 @@ public class HomePage extends BaseTest {
         }
 
     }
-
+    //method to remove item from cart while still on HomePage
     public void removeItemFromHomepage(String inventoryName){
         for (WebElement item : inventoryItemsList){
             String name = item.findElement(By.className("inventory_item_name")).getText();
@@ -63,7 +63,7 @@ public class HomePage extends BaseTest {
         }
 
     }
-
+    //method to remove item from cart while in cart
     public void removeItemFromCart(String inventoryName){
         for (WebElement cartItem : catItemsList){
             String name = cartItem.findElement(By.className("inventory_item_name")).getText();
